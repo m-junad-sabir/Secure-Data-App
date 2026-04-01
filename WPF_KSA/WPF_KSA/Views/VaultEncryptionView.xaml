@@ -1,0 +1,162 @@
+<UserControl x:Class="WPF_KSA.Views.VaultEncryptionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="White">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <Border Grid.Row="0" Background="#1F497D" Padding="20">
+            <TextBlock Text="Secure Vault - Encryption Status" 
+                       Foreground="White" 
+                       FontSize="20" 
+                       FontWeight="Bold"/>
+        </Border>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" Margin="20">
+            <StackPanel>
+                <!-- Summary -->
+                <TextBlock Text="Active Projects" 
+                           FontSize="16" 
+                           FontWeight="Bold" 
+                           Foreground="#1F497D"
+                           Margin="0,0,0,15"/>
+
+                <!-- Projects List -->
+                <ListBox ItemsSource="{Binding Projects}" 
+                         Background="#F5F5F5"
+                         Margin="0,0,0,20">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="#DDD" BorderThickness="1" Margin="5" Padding="10">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="200"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Project Info -->
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{Binding ProjectCode}" 
+                                                   FontWeight="Bold" 
+                                                   FontSize="14"
+                                                   Foreground="#1F497D"/>
+                                        <TextBlock Text="{Binding ProjectName}" 
+                                                   FontSize="12" 
+                                                   Foreground="#666"
+                                                   Margin="0,2,0,5"/>
+                                        <TextBlock Text="{Binding RootFolders.Count, StringFormat='Folders: {0}'}" 
+                                                   FontSize="11" 
+                                                   Foreground="#999"/>
+                                        <TextBlock Text="{Binding TotalSize, StringFormat='Size: {0:N0} bytes'}" 
+                                                   FontSize="11" 
+                                                   Foreground="#999"/>
+                                    </StackPanel>
+
+                                    <!-- Encryption Status -->
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <Border Background="#27AE60" 
+                                                CornerRadius="5" 
+                                                Padding="10,5">
+                                            <TextBlock Text="🔒 ENCRYPTED" 
+                                                       Foreground="White" 
+                                                       FontWeight="Bold"
+                                                       TextAlignment="Center"
+                                                       FontSize="12"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding EncryptionStatus}" 
+                                                   FontSize="11" 
+                                                   TextAlignment="Center"
+                                                   Margin="0,5,0,0"
+                                                   Foreground="#27AE60"
+                                                   FontWeight="Bold"/>
+                                    </StackPanel>
+
+                                    <!-- Folders -->
+                                    <StackPanel Grid.Column="2" Margin="10,0,0,0">
+                                        <TextBlock Text="Contents" 
+                                                   FontWeight="Bold" 
+                                                   FontSize="11"
+                                                   Margin="0,0,0,5"/>
+                                        <ItemsControl ItemsSource="{Binding RootFolders}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="White" 
+                                                            BorderBrush="#E0E0E0" 
+                                                            BorderThickness="1" 
+                                                            Margin="0,2"
+                                                            Padding="8">
+                                                        <StackPanel>
+                                                            <TextBlock Text="{Binding FileName}" 
+                                                                       FontWeight="Bold" 
+                                                                       FontSize="11"
+                                                                       Foreground="#1F497D"/>
+                                                            <TextBlock Text="{Binding Children.Count, StringFormat='📄 {0} files'}" 
+                                                                       FontSize="9" 
+                                                                       Foreground="#666"
+                                                                       Margin="0,2,0,0"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <!-- Encryption Info -->
+                <Border Background="#E3F2FD" BorderBrush="#2196F3" BorderThickness="1" Padding="15" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="🔐 Encryption Details" 
+                                   FontWeight="Bold" 
+                                   FontSize="14"
+                                   Foreground="#1976D2"
+                                   Margin="0,0,0,10"/>
+                        
+                        <TextBlock Text="All data on this external drive is encrypted with AES-256 encryption. Files are stored with randomized names and are inaccessible outside of this application." 
+                                   TextWrapping="Wrap"
+                                   FontSize="12"
+                                   Foreground="#424242"
+                                   Margin="0,0,0,10"/>
+
+                        <StackPanel>
+                            <TextBlock Text="Encryption Method: AES-256-CBC" FontSize="11" Foreground="#555" Margin="0,3"/>
+                            <TextBlock Text="Key Derivation: PBKDF2-SHA256" FontSize="11" Foreground="#555" Margin="0,3"/>
+                            <TextBlock Text="File Names: Randomized &amp; Encrypted" FontSize="11" Foreground="#555" Margin="0,3"/>
+                            <TextBlock Text="Windows Explorer: Files Unreadable ✓" FontSize="11" Foreground="#27AE60" FontWeight="Bold" Margin="0,3"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Security Warning -->
+                <Border Background="#FFF3E0" BorderBrush="#FF9800" BorderThickness="1" Padding="15">
+                    <StackPanel>
+                        <TextBlock Text="⚠️ Security Notice" 
+                                   FontWeight="Bold" 
+                                   FontSize="14"
+                                   Foreground="#E65100"
+                                   Margin="0,0,0,10"/>
+                        
+                        <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="#424242">
+                            <Run>• Files are encrypted at rest on the external drive</Run>
+                            <LineBreak/>
+                            <Run>• Original file names are encrypted and stored separately</Run>
+                            <LineBreak/>
+                            <Run>• Data becomes inaccessible if the external drive is connected to another PC without this application</Run>
+                            <LineBreak/>
+                            <Run>• Use a strong password to protect your vault access</Run>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

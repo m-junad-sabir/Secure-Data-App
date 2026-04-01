@@ -1,0 +1,50 @@
+﻿<Window x:Class="WPF_KSA.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPF_KSA"
+        xmlns:views="clr-namespace:WPF_KSA.Views"
+        mc:Ignorable="d"
+        Title="Secure Data Management Application"
+        Height="600"
+        Width="1000"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar Navigation -->
+        <Border Grid.Column="0" Background="#2C3E50">
+            <StackPanel VerticalAlignment="Top" Margin="0,20,0,0">
+                <TextBlock Text="Secure Data App"
+                           Foreground="White"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           TextAlignment="Center"
+                           Margin="0,0,0,30"/>
+
+                <Button Content="Dashboard"
+                        Click="DashboardButton_Click"
+                        Style="{StaticResource NavButtonStyle}"
+                        Margin="0,0,0,10"/>
+                <Button Content="Files"
+                        Click="FilesButton_Click"
+                        Style="{StaticResource NavButtonStyle}"
+                        Margin="0,0,0,10"/>
+                <Button Content="Users"
+                        Click="UsersButton_Click"
+                        Style="{StaticResource NavButtonStyle}"
+                        Margin="0,0,0,10"/>
+                <Button Content="Settings"
+                        Click="SettingsButton_Click"
+                        Style="{StaticResource NavButtonStyle}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content Area -->
+        <ContentControl Grid.Column="1" Content="{Binding CurrentViewModel}"/>
+    </Grid>
+</Window>

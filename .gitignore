@@ -1,0 +1,35 @@
+# .NET / WPF build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+TestResults/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Rider / ReSharper
+_ReSharper*/
+*.DotSettings.user
+
+# NuGet packages
+packages/
+*.nupkg
+*.snupkg
+
+# Publish profiles with local user settings
+*.pubxml.user
+
+# Logs and caches
+*.log
+*.cache
+
+# OS files
+Thumbs.db
+.DS_Store
