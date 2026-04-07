@@ -7,9 +7,11 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="250"/> <ColumnDefinition Width="*"/>   </Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/> 
+            <ColumnDefinition Width="*"/>   
+        </Grid.ColumnDefinitions>
 
-        <Border Grid.Column= "0" Background="#1A1A1A" Padding="15">
+        <Border Grid.Column="0" Background="#1A1A1A" Padding="15">
             <Grid>
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,10,0,30">
@@ -17,12 +19,24 @@
                         <TextBlock Text="SECURE VAULT" Foreground="White" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
                     </StackPanel>
 
-                    <ui:Button Content="Overview" Icon="{ui:SymbolIcon Grid24}" Margin="0,5" HorizontalAlignment="Stretch" Appearance="Secondary" HorizontalContentAlignment="Left"/>
-                    <ui:Button Content="Secure Drive" Icon="{ui:SymbolIcon Folder24}" Margin="0,5" HorizontalAlignment="Stretch" Appearance="Transparent" HorizontalContentAlignment="Left" Foreground="Gray"/>
-                    <ui:Button Content="Audit Logs" Icon="{ui:SymbolIcon History24}" Margin="0,5" HorizontalAlignment="Stretch" Appearance="Transparent" HorizontalContentAlignment="Left" Foreground="Gray"/>
+                    <ui:Button Content="{DynamicResource Res_MenuOverview}" 
+                               Icon="{ui:SymbolIcon Grid24}" Margin="0,5" 
+                               HorizontalAlignment="Stretch" Appearance="Secondary" 
+                               HorizontalContentAlignment="Left"/>
+
+                    <ui:Button Content="{DynamicResource Res_MenuDrive}" 
+                               Icon="{ui:SymbolIcon Folder24}" Margin="0,5" 
+                               HorizontalAlignment="Stretch" Appearance="Transparent" 
+                               HorizontalContentAlignment="Left" Foreground="Gray"/>
+
+                    <ui:Button Content="{DynamicResource Res_MenuAudit}" 
+                               Icon="{ui:SymbolIcon History24}" Margin="0,5" 
+                               HorizontalAlignment="Stretch" Appearance="Transparent" 
+                               HorizontalContentAlignment="Left" Foreground="Gray"/>
                 </StackPanel>
 
-                <ui:Button Content="Secure Logout" Click="Logout_Click" 
+                <ui:Button Content="{DynamicResource Res_Logout}" 
+                           Click="Logout_Click" 
                            VerticalAlignment="Bottom" HorizontalAlignment="Stretch" 
                            Appearance="Info" Icon="{ui:SymbolIcon LockClosed24}"/>
             </Grid>

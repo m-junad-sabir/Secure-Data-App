@@ -1,11 +1,17 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
-
     <sys:String x:Key="Res_LoginTitle">تسجيل الدخول إلى الخزنة الآمنة</sys:String>
-    <sys:String x:Key="Res_DashboardTitle">لوحة معلومات أمن النظام</sys:String>
     <sys:String x:Key="Res_Username">اسم المستخدم</sys:String>
     <sys:String x:Key="Res_Password">كلمة المرور</sys:String>
     <sys:String x:Key="Res_LoginBtn">دخول</sys:String>
 
+    <sys:String x:Key="Res_MenuOverview">نظرة عامة</sys:String>
+    <sys:String x:Key="Res_MenuDrive">المحرك الآمن</sys:String>
+    <sys:String x:Key="Res_MenuAudit">سجلات التدقيق</sys:String>
+    <sys:String x:Key="Res_Logout">تسجيل خروج آمن</sys:String>
+
+    <sys:String x:Key="Res_DashboardTitle">لوحة معلومات أمن النظام</sys:String>
+    <sys:String x:Key="Res_StorageStatus">حالة التخزين</sys:String>
+    <sys:String x:Key="Res_ProtectBtn">حماية ملف جديد</sys:String>
 </ResourceDictionary>

@@ -1,55 +1,62 @@
 using System;
 using System.Windows;
-using Wpf.Ui.Controls;
+using WpfUi = Wpf.Ui.Controls; 
 
 namespace SecureDataApp.Core.Views
 {
-    public partial class LoginWindow : FluentWindow
+    public partial class LoginWindow : WpfUi.FluentWindow
     {
         public LoginWindow()
         {
             InitializeComponent();
         }
 
-        private void LoginButton_Click(object sender, RoutedEventArgs e)
-        {
-            // Use the specific namespace to avoid the "Ambiguous Reference" error
-            if (UsernameBox.Text == "admin" && PasswordBox.Password == "password")
-            {
-                MainWindow dashboard = new MainWindow();
-                dashboard.Show();
-                this.Close();
-            }
-            else
-            {
-                System.Windows.MessageBox.Show(
-                    "Invalid Credentials", 
-                    "Security Error", 
-                    System.Windows.MessageBoxButton.OK, 
-                    System.Windows.MessageBoxImage.Error);
-            }
-        }
-        private void SwitchToEnglish(object sender, RoutedEventArgs e) { }
-        private void SwitchToArabic(object sender, RoutedEventArgs e) { }
+        // --- WINDOW CONTROLS (Only one copy of each!) ---
 
         private void Minimize_App(object sender, RoutedEventArgs e)
         {
             this.WindowState = WindowState.Minimized;
         }
 
-            private void SetEnglish_Click(object sender, RoutedEventArgs e)
-            {
-                App.ChangeLanguage("en");
-            }
-
-            private void SetArabic_Click(object sender, RoutedEventArgs e)
-            {
-                App.ChangeLanguage("ar");
-            }
+        private void Maximize_App(object sender, RoutedEventArgs e)
+        {
+            if (this.WindowState == WindowState.Maximized)
+                this.WindowState = WindowState.Normal;
+            else
+                this.WindowState = WindowState.Maximized;
+        }
 
         private void Close_App(object sender, RoutedEventArgs e)
         {
-            System.Windows.Application.Current.Shutdown();
+            Application.Current.Shutdown();
+        }
+
+        // --- LANGUAGE LOGIC ---
+
+        private void SetEnglish_Click(object sender, RoutedEventArgs e)
+        {
+            App.ChangeLanguage("en");
+        }
+
+        private void SetArabic_Click(object sender, RoutedEventArgs e)
+        {
+            App.ChangeLanguage("ar");
+        }
+
+        // --- LOGIN LOGIC ---
+
+        private void LoginButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (UsernameBox.Text == "admin" && PasswordBox.Password == "password")
+            {
+                MainWindow main = new MainWindow();
+                main.Show();
+                this.Close();
+            }
+            else
+            {
+                System.Windows.MessageBox.Show("Invalid Credentials", "Security Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }

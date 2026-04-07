@@ -4,109 +4,120 @@
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       Title="Dashboard">
 
-    <Grid Margin="30">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/> <RowDefinition Height="Auto"/> <RowDefinition Height="*"/>    </Grid.RowDefinitions>
+    <Grid>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,10,0" Panel.ZIndex="99">
+            <ui:Button Icon="{ui:SymbolIcon Subtract24}" Click="Minimize_App" Appearance="Transparent" />
+            <ui:Button Icon="{ui:SymbolIcon Maximize24}" Click="Maximize_App" Appearance="Transparent" />
+            <ui:Button Icon="{ui:SymbolIcon Dismiss24}" Click="Close_App" Appearance="Transparent" Foreground="#E74C3C" />
+        </StackPanel>
 
-        <Grid Grid.Row="0" Margin="0,0,0,25">
-            <StackPanel>
-                <TextBlock Text="KSA ENTERPRISE SOLUTIONS" Foreground="#006C35" FontWeight="SemiBold" FontSize="10" Opacity="0.8" Margin="0,0,0,2"/>
-                <TextBlock Text="System Security Dashboard" FontSize="28" FontWeight="Bold" Foreground="#1A1A1A"/>
-                <TextBlock x:Name="LoginStatusText" Text="Logged in as: Admin" Foreground="Gray" FontSize="12" Margin="0,5,0,0"/>
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,0,10">
-            <ui:Button Content="English" Click="SetEnglish_Click" Margin="0,0,5,0" Padding="10,2"/>
-            <ui:Button Content="العربية" Click="SetArabic_Click" Padding="10,2"/>
-            </StackPanel>
-            
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
-                <ui:Button Content="Protect New File" Icon="{ui:SymbolIcon Add24}" Appearance="Primary" Click="AddFile_Click" Margin="0,0,10,0"/>
-                <ui:Button Content="Simulate Alert" Appearance="Danger" Click="TestLog_Click"/>
-            </StackPanel>
-        </Grid>
+        <Grid Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
 
-        <UniformGrid Grid.Row="1" Columns="3" Margin="0,0,0,25">
-            <ui:Card Margin="0,0,10,0" Padding="20">
-                <StackPanel Orientation="Horizontal">
-                    <ui:SymbolIcon Symbol="Database24" FontSize="32" Foreground="#006C35" Margin="0,0,15,0"/>
-                    <StackPanel>
-                        <TextBlock Text="Storage Status" Foreground="Gray" FontSize="12"/>
-                        <TextBlock Text="1.2 TB SECURE" FontSize="18" FontWeight="Bold"/>
-                    </StackPanel>
+            <Grid Grid.Row="0" Margin="0,0,0,25">
+                <StackPanel HorizontalAlignment="Left">
+                    <TextBlock Text="KSA ENTERPRISE SOLUTIONS" Foreground="#006C35" FontWeight="SemiBold" FontSize="10" Opacity="0.8" Margin="0,0,0,2"/>
+                    <TextBlock Text="{DynamicResource Res_DashboardTitle}" FontSize="28" FontWeight="Bold" Foreground="#1A1A1A"/>
+                    <TextBlock x:Name="LoginStatusText" Text="Logged in as: Admin" Foreground="Gray" FontSize="12" Margin="0,5,0,0"/>
                 </StackPanel>
-            </ui:Card>
 
-            <ui:Card Margin="5,0,5,0" Padding="20" Background="#006C35">
-                <StackPanel Orientation="Horizontal">
-                    <ui:SymbolIcon Symbol="ShieldKeyhole24" FontSize="32" Foreground="#FFD700" Margin="0,0,15,0"/>
-                    <StackPanel>
-                        <TextBlock Text="Encryption Level" Foreground="#CCFFFFFF" FontSize="12"/>
-                        <TextBlock Text="AES-256 BIT" FontSize="18" FontWeight="Bold" Foreground="White"/>
-                    </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                    <ui:Button Content="English" Click="SetEnglish_Click" Margin="0,0,5,0" Padding="10,2" Appearance="Secondary"/>
+                    <ui:Button Content="العربية" Click="SetArabic_Click" Margin="0,0,15,0" Padding="10,2" Appearance="Secondary"/>
+                    
+                    <ui:Button Content="{DynamicResource Res_ProtectBtn}" Icon="{ui:SymbolIcon Add24}" Appearance="Primary" Click="AddFile_Click" Margin="0,0,10,0" Background="#F1C40F" Foreground="Black"/>
+                    <ui:Button Content="Simulate Alert" Appearance="Danger" Click="TestLog_Click" Background="#E74C3C"/>
                 </StackPanel>
-            </ui:Card>
+            </Grid>
 
-            <ui:Card Margin="10,0,0,0" Padding="20">
-                <StackPanel Orientation="Horizontal">
-                    <ui:SymbolIcon Symbol="DocumentLock24" FontSize="32" Foreground="#006C35" Margin="0,0,15,0"/>
-                    <StackPanel>
-                        <TextBlock Text="Protected Files" Foreground="Gray" FontSize="12"/>
-                        <TextBlock x:Name="FileCountText" Text="0" FontSize="18" FontWeight="Bold"/>
+            <UniformGrid Grid.Row="1" Columns="3" Margin="0,0,0,25">
+                <ui:Card Margin="0,0,10,0" Padding="20">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="Database24" FontSize="32" Foreground="#006C35" Margin="0,0,15,0"/>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Res_StorageStatus}" Foreground="Gray" FontSize="12"/>
+                            <TextBlock Text="1.2 TB SECURE" FontSize="18" FontWeight="Bold"/>
+                        </StackPanel>
                     </StackPanel>
-                </StackPanel>
-            </ui:Card>
-        </UniformGrid>
+                </ui:Card>
 
-        <Grid Grid.Row="2">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="1.5*"/>
-                <ColumnDefinition Width="1*"/>
-            </Grid.ColumnDefinitions>
+                <ui:Card Margin="5,0,5,0" Padding="20" Background="#006C35">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="ShieldKeyhole24" FontSize="32" Foreground="#FFD700" Margin="0,0,15,0"/>
+                        <StackPanel>
+                            <TextBlock Text="Encryption Level" Foreground="#CCFFFFFF" FontSize="12"/>
+                            <TextBlock Text="AES-256 BIT" FontSize="18" FontWeight="Bold" Foreground="White"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ui:Card>
 
-            <ui:Card Grid.Column="0" Margin="0,0,10,0" Padding="0">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-                    <Border Background="#F9F9F9" Padding="15,10" BorderBrush="#EEEEEE" BorderThickness="0,0,0,1">
-                        <TextBlock Text="SECURE FILE VAULT" FontWeight="Bold" Foreground="#444444" FontSize="13"/>
-                    </Border>
-                    <DataGrid x:Name="FileDataGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" Background="Transparent" BorderThickness="0" HeadersVisibility="Column" GridLinesVisibility="None" Margin="10">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="File Name" Binding="{Binding FileName}" Width="*"/>
-                            <DataGridTextColumn Header="Date" Binding="{Binding EncryptionDate, StringFormat={}{0:dd/MM/yy}}" Width="80"/>
-                            <DataGridTemplateColumn Header="Action" Width="100">
-                                <DataGridTemplateColumn.CellTemplate>
+                <ui:Card Margin="10,0,0,0" Padding="20">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="DocumentLock24" FontSize="32" Foreground="#006C35" Margin="0,0,15,0"/>
+                        <StackPanel>
+                            <TextBlock Text="Protected Files" Foreground="Gray" FontSize="12"/>
+                            <TextBlock x:Name="FileCountText" Text="18" FontSize="18" FontWeight="Bold"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ui:Card>
+            </UniformGrid>
+
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.5*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <ui:Card Grid.Column="0" Margin="0,0,10,0" Padding="0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Border Background="#F9F9F9" Padding="15,10" BorderBrush="#EEEEEE" BorderThickness="0,0,0,1">
+                            <TextBlock Text="SECURE FILE VAULT" FontWeight="Bold" Foreground="#444444" FontSize="13"/>
+                        </Border>
+                        <DataGrid x:Name="FileDataGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" Background="Transparent" BorderThickness="0" HeadersVisibility="Column" GridLinesVisibility="None" Margin="10">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="File Name" Binding="{Binding FileName}" Width="*"/>
+                                <DataGridTextColumn Header="Date" Binding="{Binding EncryptionDate, StringFormat={}{0:dd/MM/yy}}" Width="80"/>
+                                <DataGridTemplateColumn Header="Action" Width="100">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <ui:Button Content="Download" Icon="{ui:SymbolIcon ArrowDownload24}" Padding="5,2" FontSize="11" Appearance="Secondary" Click="DownloadFile_Click"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </ui:Card>
+
+                <ui:Card Grid.Column="1" Margin="10,0,0,0" Padding="0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Border Background="#F9F9F9" Padding="15,10" BorderBrush="#EEEEEE" BorderThickness="0,0,0,1">
+                            <TextBlock Text="LIVE SECURITY AUDIT" FontWeight="Bold" Foreground="#444444" FontSize="13"/>
+                        </Border>
+                        <ScrollViewer Grid.Row="1" Padding="15">
+                            <ItemsControl x:Name="LogsList">
+                                <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <ui:Button Content="Download" Icon="{ui:SymbolIcon ArrowDownload24}" Padding="5,2" FontSize="11" Appearance="Secondary" Click="DownloadFile_Click"/>
+                                        <ui:InfoBar Title="{Binding Action}" Message="{Binding Details}" Severity="{Binding Severity}" IsOpen="True" Margin="0,0,0,8" IsClosable="False" FontSize="11"/>
                                     </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </Grid>
-            </ui:Card>
-
-            <ui:Card Grid.Column="1" Margin="10,0,0,0" Padding="0">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-                    <Border Background="#F9F9F9" Padding="15,10" BorderBrush="#EEEEEE" BorderThickness="0,0,0,1">
-                        <TextBlock Text="LIVE SECURITY AUDIT" FontWeight="Bold" Foreground="#444444" FontSize="13"/>
-                    </Border>
-                    <ScrollViewer Grid.Row="1" Padding="15">
-                        <ItemsControl x:Name="LogsList">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <ui:InfoBar Title="{Binding Action}" Message="{Binding Details}" Severity="{Binding Severity}" IsOpen="True" Margin="0,0,0,8" IsClosable="False" FontSize="11"/>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </ScrollViewer>
-                </Grid>
-            </ui:Card>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </ui:Card>
+            </Grid>
         </Grid>
-    </Grid> </Page>
+    </Grid>
+</Page>

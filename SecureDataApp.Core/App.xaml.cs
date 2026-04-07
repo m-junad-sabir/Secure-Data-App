@@ -6,27 +6,33 @@ namespace SecureDataApp.Core
 {
     public static void ChangeLanguage(string langCode)
 {
-    var dictUri = new Uri($"/Resources/StringResources.{langCode}.xaml", UriKind.Relative);
-    ResourceDictionary newDict = new ResourceDictionary { Source = dictUri };
-
-    var mergedDicts = Application.Current.Resources.MergedDictionaries;
-    
-    // Remove old language dictionaries
-    for (int i = mergedDicts.Count - 1; i >= 0; i--)
+    try 
     {
-        if (mergedDicts[i].Source != null && mergedDicts[i].Source.OriginalString.Contains("StringResources"))
+        // 1. Load the new file
+        var dictUri = new Uri($"/Resources/StringResources.{langCode}.xaml", UriKind.Relative);
+        ResourceDictionary newDict = new ResourceDictionary { Source = dictUri };
+
+        // 2. Replace the old string dictionary in App Resources
+        var mergedDicts = Application.Current.Resources.MergedDictionaries;
+        for (int i = mergedDicts.Count - 1; i >= 0; i--)
         {
-            mergedDicts.RemoveAt(i);
+            if (mergedDicts[i].Source != null && mergedDicts[i].Source.OriginalString.Contains("StringResources"))
+            {
+                mergedDicts.RemoveAt(i);
+            }
+        }
+        mergedDicts.Add(newDict);
+
+        // 3. Update the Layout Direction for EVERY open window
+        var direction = (langCode == "ar") ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        foreach (Window window in Application.Current.Windows)
+        {
+            window.FlowDirection = direction;
         }
     }
-    
-    mergedDicts.Add(newDict);
-
-    // Flip direction for all open windows
-    var direction = (langCode == "ar") ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-    foreach (Window window in Application.Current.Windows)
+    catch (Exception ex)
     {
-        window.FlowDirection = direction;
+        MessageBox.Show("Error switching language: " + ex.Message);
     }
 }
 

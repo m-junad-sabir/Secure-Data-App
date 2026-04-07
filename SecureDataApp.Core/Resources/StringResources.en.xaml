@@ -1,11 +1,17 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
-
     <sys:String x:Key="Res_LoginTitle">Login to Secure Vault</sys:String>
-    <sys:String x:Key="Res_DashboardTitle">System Security Dashboard</sys:String>
     <sys:String x:Key="Res_Username">Username</sys:String>
     <sys:String x:Key="Res_Password">Password</sys:String>
     <sys:String x:Key="Res_LoginBtn">Login</sys:String>
 
+    <sys:String x:Key="Res_MenuOverview">Overview</sys:String>
+    <sys:String x:Key="Res_MenuDrive">Secure Drive</sys:String>
+    <sys:String x:Key="Res_MenuAudit">Audit Logs</sys:String>
+    <sys:String x:Key="Res_Logout">Secure Logout</sys:String>
+
+    <sys:String x:Key="Res_DashboardTitle">System Security Dashboard</sys:String>
+    <sys:String x:Key="Res_StorageStatus">Storage Status</sys:String>
+    <sys:String x:Key="Res_ProtectBtn">Protect New File</sys:String>
 </ResourceDictionary>

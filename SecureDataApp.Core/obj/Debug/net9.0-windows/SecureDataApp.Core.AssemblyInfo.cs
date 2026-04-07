@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SecureDataApp.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6604f882eb18dbfd237175f07455b3127122ff19")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d9dd2c44e7558f9476b78bc7978acc220871de67")]
 [assembly: System.Reflection.AssemblyProductAttribute("SecureDataApp.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SecureDataApp.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

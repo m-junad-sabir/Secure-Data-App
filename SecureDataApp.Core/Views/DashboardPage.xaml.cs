@@ -1,14 +1,15 @@
 using System;
 using System.Windows;
 using System.Windows.Controls;
-using SecureDataApp.Core.Models;     // Fixes VaultFile error
+using SecureDataApp.Core.Models; 
 using SecureDataApp.Core.Services;
-using ui = Wpf.Ui.Controls;          // Fixes the 'ui' namespace error
+using ui = Wpf.Ui.Controls; 
 
 namespace SecureDataApp.Core.Views
 {
     public partial class DashboardPage : Page
     {
+        // Use consistent naming: _dbService
         private readonly DatabaseService _dbService;
 
         public DashboardPage()
@@ -16,126 +17,136 @@ namespace SecureDataApp.Core.Views
             InitializeComponent();
             _dbService = new DatabaseService();
             
-            LoadLogs();
+            // Initial UI Load
+            RefreshAllData();
 
-            // Set the login text explicitly
-             LoginStatusText.Text = "Connected User: Admin (Secure Session)";
+            // Explicit status text
+            LoginStatusText.Text = "Connected User: Admin (Secure Session)";
         }
-        
 
-        private void LoadLogs()
+        private void RefreshAllData()
+        {
+            try 
             {
-                // 1. Get the Audit Logs (Right Side)
-                var logs = _dbService.GetRecentLogs();
-                LogsList.ItemsSource = logs;
-
-                // 2. Get the Vault Files (Left Side)
-                // Add this line to fill the DataGrid!
+                // 1. Refresh Vault Table (Left)
                 var files = _dbService.GetAllFiles();
                 FileDataGrid.ItemsSource = files;
 
-                // 3. Update the Stats Counter
-                int totalLogs = _dbService.GetTotalLogCount();
-                FileCountText.Text = totalLogs.ToString("N0");
+                // 2. Refresh Audit Logs (Right)
+                var logs = _dbService.GetRecentLogs();
+                LogsList.ItemsSource = logs;
+
+                // 3. Update Stats Counter
+                // We use the count of files for the "Protected Files" card
+                FileCountText.Text = files.Count.ToString("N0");
             }
-        private void TestLog_Click(object sender, RoutedEventArgs e)
-        {
-            _dbService.LogEvent("SECURITY ALERT", "Manual simulation of a blocked threat.", "Danger");
+            catch (Exception ex)
+            {
+                System.Windows.MessageBox.Show("Refresh Error: " + ex.Message);
+            }
         }
 
-
-        // --- LANGUAGE LOGIC ---
-            private void SetEnglish_Click(object sender, RoutedEventArgs e)
-            {
-                SwitchLanguage("en");
-            }
-
-            private void SetArabic_Click(object sender, RoutedEventArgs e)
-            {
-                SwitchLanguage("ar");
-            }
-
-            private void SwitchLanguage(string langCode)
+        private void AddFile_Click(object sender, RoutedEventArgs e)
+        {
+            var openFileDialog = new Microsoft.Win32.OpenFileDialog();
+            openFileDialog.Filter = "All Files (*.*)|*.*";
+            
+            if (openFileDialog.ShowDialog() == true)
             {
                 try 
                 {
-                    // 1. Flip the UI Direction
-                    this.FlowDirection = (langCode == "ar") ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+                    string fullPath = openFileDialog.FileName;
+                    string fileName = System.IO.Path.GetFileName(fullPath);
 
-                    // 2. Create the path to your resource files
-                    // Use the 'pack' URI to ensure WPF finds it inside the compiled project
-                    var dictUri = new Uri($"pack://application:,,,/Resources/StringResources.{langCode}.xaml", UriKind.Absolute);
-                    var newLangDict = new ResourceDictionary { Source = dictUri };
-
-                    // 3. Get the App's current dictionaries
-                    var appDicts = Application.Current.Resources.MergedDictionaries;
-
-                    // 4. Remove ONLY the old language dictionary (keep the WPF-UI theme)
-                    for (int i = appDicts.Count - 1; i >= 0; i--)
-                    {
-                        if (appDicts[i].Source != null && appDicts[i].Source.OriginalString.Contains("StringResources"))
-                        {
-                            appDicts.RemoveAt(i);
-                        }
-                    }
-
-                    // 5. Add the new language
-                    appDicts.Add(newLangDict);
-
-                    // 6. Manual update for the "Logged in" bar (since it's usually dynamic)
-                    if (LoginStatusText != null)
-                    {
-                        LoginStatusText.Text = (langCode == "ar") ? "تم تسجيل الدخول باسم: المسؤول" : "Logged in as: Admin";
-                    }
+                    // Save the ACTUAL file bytes to SQLite
+                    _dbService.AddFileToVault(fileName, fullPath);
+                    
+                    // Refresh the screen
+                    RefreshAllData(); 
+                    
+                    _dbService.LogEvent("File Secured", $"Added {fileName} to portable vault.", "Success");
                 }
                 catch (Exception ex)
                 {
-                    System.Windows.MessageBox.Show("Translation Error: " + ex.Message);
+                    System.Windows.MessageBox.Show("Upload Error: " + ex.Message);
                 }
             }
-        private void AddFile_Click(object sender, RoutedEventArgs e)
+        }
+
+        private void DownloadFile_Click(object sender, RoutedEventArgs e)
+        {
+            // Identify which file was clicked in the DataGrid
+            if (sender is FrameworkElement element && element.DataContext is VaultFile selectedFile)
             {
-                var openFileDialog = new Microsoft.Win32.OpenFileDialog();
-                if (openFileDialog.ShowDialog() == true)
+                var saveFileDialog = new Microsoft.Win32.SaveFileDialog 
+                { 
+                    FileName = selectedFile.FileName,
+                    Title = "Export File from Secure Vault"
+                };
+
+                if (saveFileDialog.ShowDialog() == true)
                 {
-                    string name = openFileDialog.SafeFileName;
-                    string path = openFileDialog.FileName;
-
-                    // Save to SQLite
-                    _dbService.AddFileToVault(name, path);
-                    
-                    // Refresh UI
-                    LoadLogs(); 
-                    
-                    System.Windows.MessageBox.Show($"File '{name}' is now registered in the KSA Secure Vault.", "Database Updated");
-                }
-            }
-
-            private void DownloadFile_Click(object sender, RoutedEventArgs e)
-            {
-                // Check if the button and data exist
-                if (sender is FrameworkElement element && element.DataContext is VaultFile selectedFile)
-                {
-                    var saveFileDialog = new Microsoft.Win32.SaveFileDialog { FileName = selectedFile.FileName };
-
-                    // Ensure Path and SafeFileName are not null before copying
-                    if (saveFileDialog.ShowDialog() == true && !string.IsNullOrEmpty(selectedFile.FilePath))
+                    try 
                     {
-                        try 
+                        // 1. Pull the raw bytes out of the SQLite Database BLOB
+                        byte[] fileData = _dbService.GetFileData(selectedFile.Id);
+
+                        if (fileData != null)
                         {
-                           // Change your File.Copy line to this:
-                            if (!string.IsNullOrEmpty(saveFileDialog.FileName))
-                            {
-                                System.IO.File.Copy(selectedFile.FilePath, saveFileDialog.FileName, true);
-                            }
-                            _dbService.LogEvent("File Exported", $"Downloaded {selectedFile.FileName}", "Success");
+                            // 2. Reconstruct the file on the PC/USB
+                            System.IO.File.WriteAllBytes(saveFileDialog.FileName, fileData);
+                            
+                            _dbService.LogEvent("File Exported", $"Exported {selectedFile.FileName} to disk.", "Info");
+                            System.Windows.MessageBox.Show("File exported successfully!", "KSA Vault");
                         }
-                        catch (Exception ex) 
-                        {
-                            System.Windows.MessageBox.Show("Error: " + ex.Message);
-                        }
+                    }
+                    catch (Exception ex) 
+                    {
+                        System.Windows.MessageBox.Show("Export Error: " + ex.Message);
                     }
                 }
             }
+        }
+
+        private void TestLog_Click(object sender, RoutedEventArgs e)
+        {
+            _dbService.LogEvent("SECURITY ALERT", "Manual simulation of a blocked threat.", "Danger");
+            RefreshAllData();
+        }
+
+        // --- LANGUAGE LOGIC ---
+        private void SetEnglish_Click(object sender, RoutedEventArgs e) => SwitchLanguage("en");
+        private void SetArabic_Click(object sender, RoutedEventArgs e) => SwitchLanguage("ar");
+
+        private void SwitchLanguage(string langCode)
+        {
+            try 
+            {
+                this.FlowDirection = (langCode == "ar") ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+                var dictUri = new Uri($"pack://application:,,,/Resources/StringResources.{langCode}.xaml", UriKind.Absolute);
+                var newLangDict = new ResourceDictionary { Source = dictUri };
+                var appDicts = Application.Current.Resources.MergedDictionaries;
+
+                for (int i = appDicts.Count - 1; i >= 0; i--)
+                {
+                    if (appDicts[i].Source != null && appDicts[i].Source.OriginalString.Contains("StringResources"))
+                        appDicts.RemoveAt(i);
+                }
+                appDicts.Add(newLangDict);
+
+                if (LoginStatusText != null)
+                    LoginStatusText.Text = (langCode == "ar") ? "تم تسجيل الدخول باسم: المسؤول" : "Logged in as: Admin";
+            }
+            catch (Exception ex) { System.Windows.MessageBox.Show("Translation Error: " + ex.Message); }
+        }
+
+        // --- WINDOW CONTROLS ---
+        private void Minimize_App(object sender, RoutedEventArgs e) => Window.GetWindow(this).WindowState = WindowState.Minimized;
+        private void Close_App(object sender, RoutedEventArgs e) => Application.Current.Shutdown();
+        private void Maximize_App(object sender, RoutedEventArgs e) 
+        {
+            var win = Window.GetWindow(this);
+            win.WindowState = (win.WindowState == WindowState.Maximized) ? WindowState.Normal : WindowState.Maximized;
+        }
     }
 }
